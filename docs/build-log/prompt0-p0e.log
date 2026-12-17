@@ -1,0 +1,9 @@
+tirion: session sess_db4f4e66e47e8aed
+context: summary improved, compaction 2, model-assisted qwen4:35b-a3b
+tool: read_slice, src/tools.ts
+tool: shell, git status --short && git log --oneline -3 2>/dev/null | head -5
+tool: read_slice, src/stryker.ts
+tool: apply_patch, src/stryker.ts
+tool: shell, npx tsc --noEmit && npm test && git add -A && git commit -m "feat: night workflow — Stryker driver, crew tools and agents, atomic checkpoints, step logs, tests, README" && git status --short
+tool: shell, git status --short; git log --oneline -2
+tirion: completed in 10m 40s, 6 tool calls, 3 files, qwen4:35b-a3b, 320,599 input and 24,384 output tokens, $0.00, session sess_db4f4e66e47e8aed
